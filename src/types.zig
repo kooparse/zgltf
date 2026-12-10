@@ -390,15 +390,17 @@ pub const TextureSampler = struct {
     extras: ?json.ObjectMap = null,
 };
 
-/// Values are Accessor's index.
+pub const IndexedAttribute = struct { set: Index, accessor: Index };
+
+/// Values are Accessor's index or IndexAttribute which also has set index
 pub const Attribute = union(enum) {
     position: Index,
     normal: Index,
     tangent: Index,
-    texcoord: Index,
-    color: Index,
-    joints: Index,
-    weights: Index,
+    texcoord: IndexedAttribute,
+    color: IndexedAttribute,
+    joints: IndexedAttribute,
+    weights: IndexedAttribute,
 };
 
 pub const AccessorType = enum {

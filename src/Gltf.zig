@@ -623,10 +623,10 @@ fn parseGltfJson(self: *Gltf, gltf_json: []const u8) !void {
                             "COLOR_6",
                         };
 
-                        for (colors) |color_name| {
+                        for (colors, 0..) |color_name, set| {
                             if (attributes.object.get(color_name)) |color| {
                                 list.appendAssumeCapacity(.{
-                                    .color = parseIndex(color),
+                                    .color = .{ .set = set, .accessor = parseIndex(color) },
                                 });
                             }
                         }
@@ -641,10 +641,10 @@ fn parseGltfJson(self: *Gltf, gltf_json: []const u8) !void {
                             "TEXCOORD_6",
                         };
 
-                        for (texcoords) |tex_name| {
+                        for (texcoords, 0..) |tex_name, set| {
                             if (attributes.object.get(tex_name)) |texcoord| {
                                 list.appendAssumeCapacity(.{
-                                    .texcoord = parseIndex(texcoord),
+                                    .texcoord = .{ .set = set, .accessor = parseIndex(texcoord) },
                                 });
                             }
                         }
@@ -659,10 +659,10 @@ fn parseGltfJson(self: *Gltf, gltf_json: []const u8) !void {
                             "JOINTS_6",
                         };
 
-                        for (joints) |joint_name| {
+                        for (joints, 0..) |joint_name, set| {
                             if (attributes.object.get(joint_name)) |joint| {
                                 list.appendAssumeCapacity(.{
-                                    .joints = parseIndex(joint),
+                                    .joints = .{ .set = set, .accessor = parseIndex(joint) },
                                 });
                             }
                         }
@@ -677,10 +677,10 @@ fn parseGltfJson(self: *Gltf, gltf_json: []const u8) !void {
                             "WEIGHTS_6",
                         };
 
-                        for (weights) |weight_count| {
+                        for (weights, 0..) |weight_count, set| {
                             if (attributes.object.get(weight_count)) |weight| {
                                 list.appendAssumeCapacity(.{
-                                    .weights = parseIndex(weight),
+                                    .weights = .{ .set = set, .accessor = parseIndex(weight) },
                                 });
                             }
                         }
